@@ -4,7 +4,7 @@ The High-SNR Page Transport Security replaces mathematical key exchange with phy
 
 ## How the Approach Works
 
-* Physically Pre-Shared Table: Before communicating, both parties share an identical, multi-terabyte hard drive transported physically (out-of-band). The drive contains a continuous table of truly random 3-byte entries: an $(x, y)$ coordinate and a one-time mask byte.
+* Physically Pre-Shared Table: Before communicating, both parties share an identical, multi-terabyte data set transported through a secure (out-of-band) method. The data set contains a continuous table of truly random 3-byte entries: an $(x, y)$ coordinate and a one-time mask byte.
 * Single-Byte Embedding: For every single byte of the secret payload, the sender generates a fresh 64 KB (256 × 256) grid of true random noise, XORs the secret byte with the table's mask byte, and places it at the $(x, y)$ coordinate.
 * Conditioned Hardware Entropy: To ensure the noise is genuinely uniform, the sender pulls random data from at least two independent hardware True Random Number Generators (TRNGs) and XORs them together. Continuous online health checks monitor each chip and halt transmission immediately if a hardware fault or statistical bias appears.
 * Framing, Authentication, and Indexing: Before slicing a secret into noise pages, the sender wraps it in a frame with a Message Authentication Code (MAC) keyed from the table. Each 64 KB packet also carries a cleartext, monotonically increasing page index. This prevents dropped packets from desynchronizing the table pointer, blocks replay attacks, and guarantees that even a single flipped bit in the payload triggers an immediate abort.
