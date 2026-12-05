@@ -1,3 +1,5 @@
+![Screenshot](https://github.com/Noemata/High-SNR-Page-Transport-Security/blob/main/NoCrypto.png)
+
 # High-SNR-Page-Transport-Security
 
 The High-SNR Page Transport Security replaces mathematical key exchange with physical randomness and deliberate signal dilution. Rather than relying on complex math to scramble a secret, the system buries each individual byte of a high-value secret—such as a 256-bit session key or critical credential—inside a 64 KB page of pure hardware-generated noise.
